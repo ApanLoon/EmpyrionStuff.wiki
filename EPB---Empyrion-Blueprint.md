@@ -25,33 +25,33 @@ The structure is somewhat close to this:
         byte[x]      unknown08; // Possible unknown data, in some files x = 0
         byte[rest]   zippedData; // PKZipped block, Replace the two zero bytes before 0x03, 0x04, ... with 'PK' (0x50, 0x4b) and unZip
     }
-    MetaTag
+    EPBMetaTag
     {
         UInt32    key;
         UInt32    type; // 0 = string, 0x01000000 = Unknownx01, 0x02000000 = Unknownx02, 0x03000000 = Unknownx03, 0x04000000 = Unknownx04, 0x05000000 = Unknownx05
-        MetaValue value;
+        EPBMetaValue value;
     }
-    MetaValue<string>
+    EPBMetaValue<string>
     {
         EPBString string;
     }
-    MetaValue<Unknown0x01>
+    EPBMetaValue<Unknown0x01>
     {
         UInt16 unknown;
     }
-    MetaValue<Unknown0x02>
+    EPBMetaValue<Unknown0x02>
     {
         byte[5] unknown;
     }
-    MetaValue<Unknown0x03>
+    EPBMetaValue<Unknown0x03>
     {
         byte[5] unknown;
     }
-    MetaValue<Unknown0x04>
+    EPBMetaValue<Unknown0x04>
     {
         byte[13] unknown;
     }
-    MetaValue<Unknown0x05>
+    EPBMetaValue<Unknown0x05>
     {
         byte[9] unknown;
     }
