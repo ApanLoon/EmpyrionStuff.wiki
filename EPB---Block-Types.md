@@ -6,6 +6,7 @@ The following sections show differences in block type identifiers between the bl
 
 0x0469=1129: 21
 
+                          xxvvvvvuuuuuuuuurrrrrbbbbbbbbbbb
     C6030002 | 0x020003c6 00000010000000000000001111000110 |        2 (   1,    0,    1): Rot=PzPy Unknown2=0x200 Type= (0x03c6=966) Variant= (0x01=1)
     C7030002 | 0x020003c7 00000010000000000000001111000111 |        3 (   2,    0,    1): Rot=PzPy Unknown2=0x200 Type= (0x03c7=967) Variant= (0x01=1)
     C8030002 | 0x020003c8 00000010000000000000001111001000 |        4 (   4,    0,    1): Rot=PzPy Unknown2=0x200 Type= (0x03c8=968) Variant= (0x01=1)
@@ -32,6 +33,7 @@ The following sections show differences in block type identifiers between the bl
 
 0x0111=273: 1, 0x043a=1082: 1, 0x0439=1081: 1, 0x043c=1084: 1
 
+                          xxvvvvvuuuuuuuuurrrrrbbbbbbbbbbb
     11010000 | 0x00000111 00000000000000000000000100010001 |        2 (   1,    0,    0): Rot=PzPy Unknown2=0x000 Type= (0x0111=273) Variant= (0x00=0)
     3A040000 | 0x0000043a 00000000000000000000010000111010 |        3 (   3,    0,    0): Rot=PzPy Unknown2=0x000 Type= (0x043a=1082) Variant= (0x00=0)
     39040000 | 0x00000439 00000000000000000000010000111001 |        4 (   5,    0,    0): Rot=PzPy Unknown2=0x000 Type= (0x0439=1081) Variant= (0x00=0)
@@ -41,6 +43,7 @@ The following sections show differences in block type identifiers between the bl
 
 0x022e=558: 1, 0x0103=259: 1, 0x0104=260: 1, 0x0107=263: 1, 0x0116=278: 1, 0x0123=291: 1, 0x014b=331: 1, 0x014f=335: 1, 0x01d4=468: 1, 0x01d5=469: 1, 0x01f2=498: 1, 0x0234=564: 1, 0x0247=583: 1, 0x0248=584: 1, 0x028d=653: 1, 0x02ae=686: 1, 0x02ca=714: 1, 0x02cd=717: 1, 0x030d=781: 1, 0x03c0=960: 1, 0x03c2=962: 1, 0x02d8=728: 1, 0x02d4=724: 1
 
+                          xxvvvvvuuuuuuuuurrrrrbbbbbbbbbbb
     2E0A0000 | 0x00000a2e 00000000000000000000101000101110 |        1 (   0,    0,    1): Rot=PxPy Unknown2=0x000 Type= (0x022e=558) Variant= (0x00=0)
     03010000 | 0x00000103 00000000000000000000000100000011 |        2 (   1,    0,    1): Rot=PzPy Unknown2=0x000 Type= (0x0103=259) Variant= (0x00=0)
     04010000 | 0x00000104 00000000000000000000000100000100 |        3 (   2,    0,    1): Rot=PzPy Unknown2=0x000 Type= (0x0104=260) Variant= (0x00=0)
@@ -69,6 +72,7 @@ The following sections show differences in block type identifiers between the bl
 
 0x060e=1550: 1, 0x060f=1551: 1, 0x0610=1552: 1, 0x0611=1553: 1, 0x0612=1554: 1, 0x0613=1555: 1
 
+                          xxvvvvvuuuuuuuuurrrrrbbbbbbbbbbb
     0E060000 | 0x0000060e 00000000000000000000011000001110 |        2 (   1,    0,    0): Rot=PzPy Unknown2=0x000 Type= (0x060e=1550) Variant= (0x00=0)
     0F060000 | 0x0000060f 00000000000000000000011000001111 |        3 (   2,    0,    0): Rot=PzPy Unknown2=0x000 Type= (0x060f=1551) Variant= (0x00=0)
     10060000 | 0x00000610 00000000000000000000011000010000 |        4 (   3,    0,    0): Rot=PzPy Unknown2=0x000 Type= (0x0610=1552) Variant= (0x00=0)
@@ -80,6 +84,7 @@ The following sections show differences in block type identifiers between the bl
 
 0x02a0=672: 1, 0x02a1=673: 1, 0x01cd=461: 1, 0x0465=1125: 3, 0x0466=1126: 1
 
+                          xxvvvvvuuuuuuuuurrrrrbbbbbbbbbbb
     A0020000 | 0x000002a0 00000000000000000000001010100000 |        2 (   1,    0,    1): Rot=PzPy Unknown2=0x000 Type="Stairs Blocks" (0x02a0=672) Variant="Stairs Wedge" (0x00=0)
     A1020000 | 0x000002a1 00000000000000000000001010100001 |        3 (   2,    0,    1): Rot=PzPy Unknown2=0x000 Type="Stairs Blocks" (0x02a1=673) Variant="Stairs Wedge Long" (0x00=0)
     CD010000 | 0x000001cd 00000000000000000000000111001101 |        4 (   3,    0,    1): Rot=PzPy Unknown2=0x000 Type="Stairs Blocks" (0x01cd=461) Variant="Stairs Freestanding" (0x00=0)
@@ -92,6 +97,7 @@ The following sections show differences in block type identifiers between the bl
 
 0x05a1=1441: 3, 0x05a2=1442: 1
 
+                          xxvvvvvuuuuuuuuurrrrrbbbbbbbbbbb
     A1050000 | 0x000005a1 00000000000000000000010110100001 |        2 (   1,    0,    1): Rot=PzPy Unknown2=0x000 Type= (0x05a1=1441) Variant= (0x00=0)
     A1050002 | 0x020005a1 00000010000000000000010110100001 |        3 (   2,    0,    1): Rot=PzPy Unknown2=0x200 Type= (0x05a1=1441) Variant= (0x01=1)
     A1050004 | 0x040005a1 00000100000000000000010110100001 |        4 (   3,    0,    1): Rot=PzPy Unknown2=0x000 Type= (0x05a1=1441) Variant= (0x02=2)
@@ -101,6 +107,7 @@ The following sections show differences in block type identifiers between the bl
 
 0x05a4=1444: 3, 0x05a5=1445: 1
 
+                          xxvvvvvuuuuuuuuurrrrrbbbbbbbbbbb
     A4050000 | 0x000005a4 00000000000000000000010110100100 |        2 (   1,    0,    1): Rot=PzPy Unknown2=0x000 Type= (0x05a4=1444) Variant= (0x00=0)
     A4050002 | 0x020005a4 00000010000000000000010110100100 |        3 (   2,    0,    1): Rot=PzPy Unknown2=0x200 Type= (0x05a4=1444) Variant= (0x01=1)
     A4050004 | 0x040005a4 00000100000000000000010110100100 |        4 (   3,    0,    1): Rot=PzPy Unknown2=0x000 Type= (0x05a4=1444) Variant= (0x02=2)
@@ -110,6 +117,7 @@ The following sections show differences in block type identifiers between the bl
 
 0x0193=403: 32, 0x0194=404: 31
 
+                          xxvvvvvuuuuuuuuurrrrrbbbbbbbbbbb
     93010000 | 0x00000193 00000000000000000000000110010011 |        2 (   1,    0,    0): Rot=PzPy Unknown2=0x000 Type="Steel Blocks L" (0x0193=403) Variant="Cube" (0x00=0)
     93010002 | 0x02000193 00000010000000000000000110010011 |        3 (   2,    0,    0): Rot=PzPy Unknown2=0x200 Type="Steel Blocks L" (0x0193=403) Variant="Cut Corner" (0x01=1)
     93010004 | 0x04000193 00000100000000000000000110010011 |        4 (   3,    0,    0): Rot=PzPy Unknown2=0x000 Type="Steel Blocks L" (0x0193=403) Variant="Corner Long A" (0x02=2)
@@ -178,6 +186,7 @@ The following sections show differences in block type identifiers between the bl
 
 0x0433=1075: 14
 
+                          xxvvvvvuuuuuuuuurrrrrbbbbbbbbbbb
     A0010002 | 0x020001a0 00000010000000000000000110100000 |        2 (   1,    0,    0): Rot=PzPy Unknown2=0x200 Type="Truss Blocks" (0x01a0=416) Variant= (0x01=1)
     C1020002 | 0x020002c1 00000010000000000000001011000001 |        3 (   2,    0,    0): Rot=PzPy Unknown2=0x200 Type="Truss Blocks" (0x02c1=705) Variant= (0x01=1)
     C0020002 | 0x020002c0 00000010000000000000001011000000 |        4 (   3,    0,    0): Rot=PzPy Unknown2=0x200 Type="Truss Blocks" (0x02c0=704) Variant= (0x01=1)
@@ -197,6 +206,7 @@ The following sections show differences in block type identifiers between the bl
 
 0x0374=884: 1, 0x0375=885: 1, 0x02a4=676: 1, 0x014e=334: 1, 0x014d=333: 1, 0x02b3=691: 1, 0x02b4=692: 1, 0x02a9=681: 1, 0x02aa=682: 1, 0x04a7=1191: 1, 0x04c9=1225: 1, 0x04c7=1223: 1, 0x04c5=1221: 1, 0x04ab=1195: 1, 0x04a9=1193: 1
 
+                          xxvvvvvuuuuuuuuurrrrrbbbbbbbbbbb
     74030000 | 0x00000374 00000000000000000000001101110100 |        2 (   1,    0,    0): Rot=PzPy Unknown2=0x000 Type="Walkway & Railing Blocks" (0x0374=884) Variant="Walkway" (0x00=0)
     75030000 | 0x00000375 00000000000000000000001101110101 |        3 (   2,    0,    0): Rot=PzPy Unknown2=0x000 Type="Walkway & Railing Blocks" (0x0375=885) Variant="Walkway Slope 2" (0x00=0)
     A4020000 | 0x000002a4 00000000000000000000001010100100 |        4 (   3,    0,    0): Rot=PzPy Unknown2=0x000 Type="Walkway & Railing Blocks" (0x02a4=676) Variant="Walkway Slope" (0x00=0)
@@ -217,6 +227,7 @@ The following sections show differences in block type identifiers between the bl
 
 0x0468=1128: 21
 
+                          xxvvvvvuuuuuuuuurrrrrbbbbbbbbbbb
     02030002 | 0x02000302 00000010000000000000001100000010 |        2 (   1,    0,    1): Rot=PzPy Unknown2=0x200 Type="Window Blocks L" (0x0302=770) Variant="Vertical 1x1" (0x01=1)
     1C030002 | 0x0200031c 00000010000000000000001100011100 |        3 (   2,    0,    1): Rot=PzPy Unknown2=0x200 Type="Window Blocks L" (0x031c=796) Variant="Vertical 1x2" (0x01=1)
     1E030002 | 0x0200031e 00000010000000000000001100011110 |        4 (   4,    0,    1): Rot=PzPy Unknown2=0x200 Type="Window Blocks L" (0x031e=798) Variant="Vertical 2x2" (0x01=1)
