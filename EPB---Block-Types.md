@@ -1,4 +1,7 @@
 # Block types
+
+The following sections show differences in block type identifiers between the block count list and the block matrix. Under each heading comes the block count list and then, in a code block, comes the block matrix.
+
 ## Armored Window Blocks L
 
 0x0469=1129: 21
