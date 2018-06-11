@@ -1,6 +1,11 @@
 # Block types
 
-The following sections show differences in block type identifiers between the block count list and the block matrix. Under each heading comes the block count list and then, in a code block, comes the block matrix.
+The following sections show differences in block type identifiers between the block count list and the block matrix. Under each heading comes the block count list and then, in a code block, comes the block matrix. The bit mask used for decoding the matrix uses the following letters:
+* x - Unknown
+* v - Variant
+* u - Unknown
+* r - Rotation code
+* b - Block type
 
 ## Armored Window Blocks L
 
