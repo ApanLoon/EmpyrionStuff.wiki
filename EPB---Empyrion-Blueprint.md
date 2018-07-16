@@ -83,7 +83,7 @@ To see the details of the model, the zippedData block must be unzipped by replac
     EPBBlocks
     {
         EPBMatrix<EPBBlock> blocks;
-        EPBMatrix<EPBUnknown01> unknown01Matrix;
+        EPBMatrix<EPBDamageState> damageStateMatrix;
         byte nUnknown02; // If 0, replace with width * height * depth
         byte[nUnknown02] unknown02;
         EPBMatrix<EPBColour> colours;
@@ -125,15 +125,15 @@ To see the details of the model, the zippedData block must be unzipped by replac
     {
         UInt32 data; // Bit mask: xxvvvvvu uuuuuuuu rrrrrbbb bbbbbbbb x and u = unknown, v = variant, r = rotation code, b = block type (This is not entirely correct)
     }
-    EPBMatrix<Unknown01>
+    EPBMatrix<EPBDamageState>
     {
         UInt32 matrixSize;
         byte[matrixSize] matrix;
-        EPBUnknown01[x] unknown01;
+        EPBDamageState[x] damageState;
     }
-    EPBUnknown01
+    EPBDamageState
     {
-        UInt32 unknown;
+        UInt16 damage; // Number of hit points removed from the "fully healed state" of the corresponding block type
     }
     EPBMatrix<EPBColour>
     {
