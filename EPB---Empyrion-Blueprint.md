@@ -53,7 +53,7 @@ The structure is somewhat close to this:
     }
     EPBMetaValue<Unknown0x05>
     {
-        byte[9] unknown;
+        byte[9] unknown; // This is a .Net/System.DateTime followed by a zero byte when used in the CreationTime key, other uses make less sense.
     }
     EPBString
     {
