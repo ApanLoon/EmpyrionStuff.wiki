@@ -25,36 +25,6 @@ The structure is somewhat close to this:
         byte[x]      unknown08; // Possible unknown data, in some files x = 0
         byte[rest]   zippedData; // PKZipped block, Replace the two zero bytes before 0x03, 0x04, ... with 'PK' (0x50, 0x4b) and unZip
     }
-    EPBMetaTag
-    {
-        UInt32    key;
-        UInt32    type; // 0 = string, 0x01000000 = Unknownx01, 0x02000000 = Unknownx02, 0x03000000 = Unknownx03, 0x04000000 = Unknownx04, 0x05000000 = Unknownx05
-        EPBMetaValue value;
-    }
-    EPBMetaValue<string>
-    {
-        EPBString string;
-    }
-    EPBMetaValue<Unknown0x01>
-    {
-        UInt16 unknown;
-    }
-    EPBMetaValue<Unknown0x02>
-    {
-        byte[5] unknown;
-    }
-    EPBMetaValue<Unknown0x03>
-    {
-        byte[5] unknown;
-    }
-    EPBMetaValue<Unknown0x04>
-    {
-        byte[13] unknown;
-    }
-    EPBMetaValue<Unknown0x05>
-    {
-        byte[9] unknown; // This is a .Net/System.DateTime followed by a zero byte when used in the CreationTime key, other uses make less sense.
-    }
     EPBString
     {
         byte[] len; // As long as top bit is set, interpret the next byte as part of the length indicator - shift and add.
