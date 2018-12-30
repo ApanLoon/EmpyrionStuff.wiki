@@ -38,7 +38,11 @@ The structure is somewhat close to this:
     EPBDeviceGroup
     {
         EPBString name;
-        UInt16    flags;
+        #if Version >= 20
+        UInt8     DeviceGroupUnknown03; // Some v20 files still omit this. It is unclear how these can be read by the game
+        #endif
+        UInt8     DeviceGroupUnknown01;
+        UInt8     Shortcut; // Index of the custom switch in the main control panel or 0xff for "none"
         UInt16    nDevices;
         EPBDeviceGroupEntry[nDevices] entries;
     }
