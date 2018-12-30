@@ -56,17 +56,25 @@ The structure is somewhat close to this:
     {
         EPBString name;
         #if Version >= 20
-        UInt8     DeviceGroupUnknown03; // Some v20 files still omit this. It is unclear how these can be read by the game
+        UInt8     deviceGroupUnknown03; // Some v20 files still omit this. It is unclear how these can be read by the game
         #endif
-        UInt8     DeviceGroupUnknown01;
-        UInt8     Shortcut; // Index of the custom switch in the main control panel or 0xff for "none"
+        UInt8     deviceGroupUnknown01;
+        UInt8     shortcut; // Index of the custom switch in the main control panel or 0xff for "none"
         UInt16    nDevices;
         EPBDeviceGroupEntry[nDevices] entries;
     }
     EPBDeviceGroupEntry
     {
-        UInt32 unknown;
+        EPBBlockPos pos;
         EPBString name;
+    }
+    EPBBlockPos
+    {
+        UInt32 u1     : 4, // uuuu---- -------- -------- --------
+               x      : 8, // ----xxxx xxxx---- -------- --------
+               y      : 8, // -------- ----yyyy yyyy---- --------
+               u2     : 4, // -------- -------- ----uuuu --------
+               z      : 8; // -------- -------- -------- zzzzzzzz
     }
 
 To see the details of the model, the zippedData block must be unzipped by replacing the two zero bytes before 0x03, 0x04 with 'PK' (0x50, 0x4b) and running the PK unzip algorithm on the rest of the file. The resulting structure is close to something like this:
