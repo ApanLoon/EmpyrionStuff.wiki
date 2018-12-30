@@ -12,18 +12,35 @@ The structure is somewhat close to this:
         UInt32       height;
         UInt32       depth;
         UInt16       unknown01;
+
         UInt16       nMetaTags;
         EPBMetaTag[] tags;
-        byte[x]      unknown02; // version <= 4: x = 37, version <= 12: x = 40, version <= 17: x = 26
+
+        UInt16       unknown02;
+
+        UInt32       nLights;
+        UInt32       unknownCount01;
+        UInt32       nDevices;
+        UInt32       unknownCount02;
+        UInt32       nBlocks;
+        #if version >= 14
+        UInt32       unknownCount03;
+        #endif
+        #if version >= 18
+        UInt32       nTriangles;
+        #endif
+
         #if version > 12
         UInt16                     nBlockCounts;
         EPBBlockCount[nBlockCount] blockCounts;
         #endif
+
         byte         unknown05;
+
         UInt16       nDeviceGroups;
         EPBDeviceGroup[nDeviceGroups] deviceGroups;
-        byte[x]      unknown08; // Possible unknown data, in some files x = 0
-        byte[rest]   zippedData; // PKZipped block, Replace the two zero bytes before 0x03, 0x04, ... with 'PK' (0x50, 0x4b) and unZip
+
+        byte[rest]   zippedData; // PKZipped block, In versions < 22, replace the two zero bytes before 0x03, 0x04, ... with 'PK' (0x50, 0x4b) before unzipping
     }
     EPBString
     {
