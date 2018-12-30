@@ -77,7 +77,7 @@ The structure is somewhat close to this:
                z      : 8; // -------- -------- -------- zzzzzzzz
     }
 
-To see the details of the model, the zippedData block must be unzipped by replacing the two zero bytes before 0x03, 0x04 with 'PK' (0x50, 0x4b) and running the PK unzip algorithm on the rest of the file. The resulting structure is close to something like this:
+To see the details of the model, the zippedData block must be unzipped. In version < 22, the first two zero bytes must be replaced with 'PK' (0x50, 0x4b) before running the PK unzip algorithm. The resulting structure is close to something like this:
 
     EPBBlocks
     {
