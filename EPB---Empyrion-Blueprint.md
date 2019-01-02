@@ -7,14 +7,14 @@ The structure is somewhat close to this:
     EPB
     {
         UInt32       version;
-        byte         bluePrintType; //0 = Voxel, 2 = Base, 4 = SmallVessel, 8 = CapitalVessel, 16 = HoverVessel
+        UInt8        bluePrintType; //0 = Voxel, 2 = Base, 4 = SmallVessel, 8 = CapitalVessel, 16 = HoverVessel
         UInt32       width;
         UInt32       height;
         UInt32       depth;
         UInt16       unknown01;
 
         UInt16       nMetaTags;
-        EPBMetaTag[] tags;
+        EPBMetaTag[] metaTags;
 
         UInt16       unknown02;
 
@@ -23,7 +23,7 @@ The structure is somewhat close to this:
         UInt32       nDevices;
         UInt32       unknownCount02;
         UInt32       nBlocks;
-        #if version >= 14
+        #if version >= 13
         UInt32       unknownCount03;
         #endif
         #if version >= 18
@@ -35,37 +35,55 @@ The structure is somewhat close to this:
         EPBBlockCount[nBlockCount] blockCounts;
         #endif
 
-        byte         unknown05;
+        #if version > 8
+        UInt8        unknown05;
 
         UInt16       nDeviceGroups;
         EPBDeviceGroup[nDeviceGroups] deviceGroups;
+        #endif
 
-        byte[rest]   zippedData; // PKZipped block, In versions < 22, replace the two zero bytes before 0x03, 0x04, ... with 'PK' (0x50, 0x4b) before unzipping
+        UInt8[rest]   zippedData; // PKZipped block, In versions < 22, replace the two zero bytes before 0x03, 0x04, ... with 'PK' (0x50, 0x4b) before unzipping
     }
     EPBString
     {
-        byte[] len; // As long as top bit is set, interpret the next byte as part of the length indicator - shift and add.
-        byte[] utf8Characters; // len number of bytes worth of UTF8 character data
+        UInt8[] len; // As long as top bit is set, interpret the next byte as part of the length indicator - shift and add.
+        UInt8[] utf8Characters; // len number of bytes worth of UTF8 character data
     }
     EPBBlockCount
     {
+        #if version < 13
+        UInt32 blockType;
+        #else
         UInt16 blockType;
+        #endif
         UInt32 count;     // Total number of blocks of this type in the blueprint
     }
     EPBDeviceGroup
     {
         EPBString name;
-        #if Version >= 20
-        UInt8     deviceGroupUnknown03; // Some v20 files still omit this. It is unclear how these can be read by the game
+        #if version >= 20 && metaTags[BuildVersion] > 1772
+        UInt8     deviceGroupUnknown03;
         #endif
+
         UInt8     deviceGroupUnknown01;
+
+        #if version >= 15 && metaTags[BuildVersion] > 1006
         UInt8     shortcut; // Index of the custom switch in the main control panel or 0xff for "none"
+        #endif
+
         UInt16    nDevices;
         EPBDeviceGroupEntry[nDevices] entries;
     }
     EPBDeviceGroupEntry
     {
+        #if version >= 13
         EPBBlockPos pos;
+        #else
+        UInt32 x;
+        UInt32 y;
+        UInt32 z;
+        #endif
+
         EPBString name;
     }
     EPBBlockPos
@@ -81,43 +99,95 @@ To see the details of the model, the zippedData block must be unzipped. In versi
 
     EPBBlocks
     {
+        #if version <= 4
+        EPBlock[depth, height, width] blocks;
+        #else
         EPBMatrix<EPBBlock> blocks;
+        #endif
+
+        #if version > 10
         EPBMatrix<EPBDamageState> damageStateMatrix;
-        byte nUnknown02; // If 0, replace with width * height * depth
-        byte[nUnknown02] unknown02;
+        #endif
+
+        UInt8 nUnknown02; // If 0, replace with width * height * depth
+        UInt8[nUnknown02] unknown02;
+
+        #if version > 4 && version < 10
+        EPBRawMatrix<UInt8> colours; //TODO: Check the format of this
+        #elseif version > 9
         EPBMatrix<EPBColour> colours;
+        #endif
+
+        #if version > 4 && version < 10
+        EPBRawMatrix<UInt8> textures; //TODO: Check the format of this
+        #elseif version > 9
         EPBMatrix<EPBTexture> textures;
+        #endif
+
         #if version >= 20
         EPBMatrix<EPBTextureFlip> textureFlips;
         #endif
+
+        #if version > 9 && version < 13
+        EPBRawMatrix<UInt8> symbols; //TODO: Check the format of this
+        #elseif version > 12
         EPBMatrix<EPBSymbol> symbols;
-        #if version >= 20
+
+        #if version > 9 && version < 14
+        EPBRawMatrix<UInt8> symbolRotations; //TODO: Check the format of this
+        #elseif version > 13 && version < 20
+        EPBMatrix<EPBSymbolRotationOld> symbolRotations;
+        #elseif version > 19
         EPBMatrix<EPBSymbolRotation> symbolRotations;
         #endif
-        UInt16 nUnknown06;
-        EPBUnknown06[nUnknown06] unknown06;
-        UInt16 unknown07;
+
+        #if version > 10
+        UInt16 nBlockTags;
+        EPBBlockPosTag[nBlockTags] blockTags;
+        #endif
+
+        #if version > 10
+        UInt16 nUnknown07;
+        UInt8[nUnknown07 * 6] unknown07;
+        #endif
+
+        #if version > 14
         UInt16 nSignals;
         EPBSignal[nSignals] signals;
-        #if version >= 20
+        #elseif version > 13
+        UInt16 nSignals;
+        EPBSignalOld[nSignals] signals;
+        #endif
+
+        #if version > 13
         UInt16 nLogic;
         EPBLogic[nLogic] logics;
         #endif
-        byte unknown08;
+
+        #if version > 19
         UInt16 nLogicOps;
         EPBLogicOp[nLogicOps] logicOps;
-        byte[rest] unknown;
+        #endif
+
+        UInt8[rest] unknown;
     }
+
+    EPBRawMatrix<T>
+    {
+        UInt32 matrixSize; // width * height * depth
+        UInt8[matrixSize * sizeof(T)] matrix;
+    }
+
     EPBMatrix<T>
     {
         UInt32 matrixSize; // width * height * depth / 8
-        byte[matrixSize] matrix; //One bit per possible position in the voxel space, if true the data for this position follows
+        UInt8[matrixSize] matrix; //One bit per possible position in the voxel space, if true the data for this position follows
         T[x] data; // x = the total number of bits set to 1 in the matrix
     }
     EPBMatrix<EPBBlock>
     {
         UInt32 matrixSize;
-        byte[matrixSize] matrix;
+        UInt8[matrixSize] matrix;
         EPBBlock[x] blocks;
     }
     EPBBlock
@@ -127,7 +197,7 @@ To see the details of the model, the zippedData block must be unzipped. In versi
     EPBMatrix<EPBDamageState>
     {
         UInt32 matrixSize;
-        byte[matrixSize] matrix;
+        UInt8[matrixSize] matrix;
         EPBDamageState[x] damageState;
     }
     EPBDamageState
@@ -137,7 +207,7 @@ To see the details of the model, the zippedData block must be unzipped. In versi
     EPBMatrix<EPBColour>
     {
         UInt32 matrixSize;
-        byte[matrixSize] matrix;
+        UInt8[matrixSize] matrix;
         EPBColour[x] colours;
     }
     EPBColour
@@ -147,7 +217,7 @@ To see the details of the model, the zippedData block must be unzipped. In versi
     EPBMatrix<EPBTexture>
     {
         UInt32 matrixSize;
-        byte[matrixSize] matrix;
+        UInt8[matrixSize] matrix;
         EPBTexture[x] textures;
     }
     EPBTexture
@@ -157,17 +227,17 @@ To see the details of the model, the zippedData block must be unzipped. In versi
     EPBMatrix<EPBTextureFlip>
     {
         UInt32 matrixSize;
-        byte[matrixSize] matrix;
+        UInt8[matrixSize] matrix;
         EPBTextureFlip[x] textureFlips;
     }
     EPBTextureFlip
     {
-        byte data; // One bit for six sides, padded with zero. If 1, the texture is flipped.
+        UInt8 data; // One bit for six sides, padded with zero. If 1, the texture is flipped.
     }
     EPBMatrix<EPBSymbol>
     {
         UInt32 matrixSize;
-        byte[matrixSize] matrix;
+        UInt8[matrixSize] matrix;
         EPBSymbol[x] symbols;
     }
     EPBSymbol
@@ -177,48 +247,46 @@ To see the details of the model, the zippedData block must be unzipped. In versi
     EPBMatrix<EPBSymbolRotation>
     {
         UInt32 matrixSize;
-        byte[matrixSize] matrix;
+        UInt8[matrixSize] matrix;
         EPBSymbolRotation[x] symbolRotations;
     }
     EPBSymbolRotation
     {
         UInt32 data; // Two bit symbol rotation codes for six sides, padded with zero
     }
-    EPBUnknown06
+    EPBBlockPosTag
     {
-        byte[5] unknown06a;
+        EPBBlockPos pos;
+        UInt8 unknown06;
         UInt16 nTags;
-        EPBMetaTag[nTags] tags;
+        EPBBlockTag[nTags] tags;
     }
     EPBSignal
     {
-        byte unknown;
+        UInt8 signalUnknown01;
         UInt16 nTags;
-        EPBMetaTag[nTags] tags;
+        EPBBlockTag[nTags] tags;
+    }
+    EPBSignalOld
+    {
+        EPBBlockPos pos;
+        EPBString name;
     }
     EPBLogic
     {
-        #if not first
-        byte unknown01;
-        #endif
         EPBString name;
         UInt16 nRules;
-        byte unknown02;
-        byte nTagsFirst;
-        EPBLogicRule[nRules] rules(nTagsFirst);
+        EPBLogicRule[nRules] rules;
     }
-    EPBLogicRule(nTags)
+    EPBLogicRule
     {
-        byte unknown01;
-        #if not first
-        byte unknown02;
+        UInt8 ruleUnknown01;
         UInt16 nTags;
-        #endif
-        EPBMetaTag[nTags] tags;
+        EPBBlockTag[nTags] tags;
     }
     EPBLogicOp
     {
-        byte unknown01;
+        UInt8 logicOpUnknown01;
         UInt16 nTags;
-        EPBMetaTag[nTags] tags;
+        EPBBlockTag[nTags] tags;
     }
