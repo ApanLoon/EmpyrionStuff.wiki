@@ -143,7 +143,7 @@ To see the details of the model, the zippedData block must be unzipped. In versi
 
         #if version > 10
         UInt16 nBlockTags;
-        EPBBlockPosTag[nBlockTags] blockTags;
+        EPBBlockPosTag[nBlockTags] blockTags; // Specifies additional information per block using tags.
         #endif
 
         #if version > 10
