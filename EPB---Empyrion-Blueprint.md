@@ -152,21 +152,21 @@ To see the details of the model, the zippedData block must be unzipped. In versi
         #endif
 
         #if version > 14
-        UInt16 nSignals;
-        EPBSignal[nSignals] signals;
+        UInt16 nSignalSources;
+        EPBSignalSource[nSignalSources] signalSources;
         #elseif version > 13
-        UInt16 nSignals;
-        EPBSignalOld[nSignals] signals;
+        UInt16 nSignalSources;
+        EPBSignalSourceOld[nSignalSources] signalSources;
         #endif
 
         #if version > 13
-        UInt16 nLogic;
-        EPBLogic[nLogic] logics;
+        UInt16 nSignalTargetMappings;
+        EPBSignalTargetMapping[nSignalTargets] signalTargetMappings;
         #endif
 
         #if version > 19
-        UInt16 nLogicOps;
-        EPBLogicOp[nLogicOps] logicOps;
+        UInt16 nSignalOperators;
+        EPBSignalOperator[nSignalOperators] signalOperators;
         #endif
 
         UInt8[rest] unknown;
@@ -174,21 +174,21 @@ To see the details of the model, the zippedData block must be unzipped. In versi
 
     EPBRawMatrix<T>
     {
-        UInt32 matrixSize; // width * height * depth
+        UInt32                        matrixSize; // width * height * depth
         UInt8[matrixSize * sizeof(T)] matrix;
     }
 
     EPBMatrix<T>
     {
-        UInt32 matrixSize; // width * height * depth / 8
+        UInt32            matrixSize; // width * height * depth / 8
         UInt8[matrixSize] matrix; //One bit per possible position in the voxel space, if true the data for this position follows
         T[x] data; // x = the total number of bits set to 1 in the matrix
     }
     EPBMatrix<EPBBlock>
     {
-        UInt32 matrixSize;
+        UInt32            matrixSize;
         UInt8[matrixSize] matrix;
-        EPBBlock[x] blocks;
+        EPBBlock[x]       blocks;
     }
     EPBBlock
     {
@@ -196,7 +196,7 @@ To see the details of the model, the zippedData block must be unzipped. In versi
     }
     EPBMatrix<EPBDamageState>
     {
-        UInt32 matrixSize;
+        UInt32            matrixSize;
         UInt8[matrixSize] matrix;
         EPBDamageState[x] damageState;
     }
@@ -206,9 +206,9 @@ To see the details of the model, the zippedData block must be unzipped. In versi
     }
     EPBMatrix<EPBColour>
     {
-        UInt32 matrixSize;
+        UInt32            matrixSize;
         UInt8[matrixSize] matrix;
-        EPBColour[x] colours;
+        EPBColour[x]      colours;
     }
     EPBColour
     {
@@ -216,9 +216,9 @@ To see the details of the model, the zippedData block must be unzipped. In versi
     }
     EPBMatrix<EPBTexture>
     {
-        UInt32 matrixSize;
+        UInt32            matrixSize;
         UInt8[matrixSize] matrix;
-        EPBTexture[x] textures;
+        EPBTexture[x]     textures;
     }
     EPBTexture
     {
@@ -226,7 +226,7 @@ To see the details of the model, the zippedData block must be unzipped. In versi
     }
     EPBMatrix<EPBTextureFlip>
     {
-        UInt32 matrixSize;
+        UInt32            matrixSize;
         UInt8[matrixSize] matrix;
         EPBTextureFlip[x] textureFlips;
     }
@@ -236,9 +236,9 @@ To see the details of the model, the zippedData block must be unzipped. In versi
     }
     EPBMatrix<EPBSymbol>
     {
-        UInt32 matrixSize;
+        UInt32            matrixSize;
         UInt8[matrixSize] matrix;
-        EPBSymbol[x] symbols;
+        EPBSymbol[x]      symbols;
     }
     EPBSymbol
     {
@@ -246,8 +246,8 @@ To see the details of the model, the zippedData block must be unzipped. In versi
     }
     EPBMatrix<EPBSymbolRotation>
     {
-        UInt32 matrixSize;
-        UInt8[matrixSize] matrix;
+        UInt32               matrixSize;
+        UInt8[matrixSize]    matrix;
         EPBSymbolRotation[x] symbolRotations;
     }
     EPBSymbolRotation
@@ -256,37 +256,37 @@ To see the details of the model, the zippedData block must be unzipped. In versi
     }
     EPBBlockPosTag
     {
+        EPBBlockPos        pos;
+        UInt8              unknown06;
+        UInt16             nTags;
+        EPBBlockTag[nTags] tags;
+    }
+    EPBSignalSource
+    {
+        UInt8              signalSourceUnknown01;
+        UInt16             nTags;
+        EPBBlockTag[nTags] tags;
+    }
+    EPBSignalSourceOld
+    {
         EPBBlockPos pos;
-        UInt8 unknown06;
-        UInt16 nTags;
+        EPBString   name;
+    }
+    EPBSignalTargetMapping
+    {
+        EPBString                 signal;
+        UInt16                    nTargets;
+        EPBSignalTarget[nTargets] targets;
+    }
+    EPBSignalTarget
+    {
+        UInt8              targetUnknown01;
+        UInt16             nTags;
         EPBBlockTag[nTags] tags;
     }
-    EPBSignal
+    EPBSignalOperator
     {
-        UInt8 signalUnknown01;
-        UInt16 nTags;
-        EPBBlockTag[nTags] tags;
-    }
-    EPBSignalOld
-    {
-        EPBBlockPos pos;
-        EPBString name;
-    }
-    EPBLogic
-    {
-        EPBString name;
-        UInt16 nRules;
-        EPBLogicRule[nRules] rules;
-    }
-    EPBLogicRule
-    {
-        UInt8 ruleUnknown01;
-        UInt16 nTags;
-        EPBBlockTag[nTags] tags;
-    }
-    EPBLogicOp
-    {
-        UInt8 logicOpUnknown01;
-        UInt16 nTags;
+        UInt8              signalOperatorUnknown01;
+        UInt16             nTags;
         EPBBlockTag[nTags] tags;
     }
