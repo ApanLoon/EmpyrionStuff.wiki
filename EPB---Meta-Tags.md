@@ -143,3 +143,35 @@ In EPBBlockTags of type UInt32 and name="Pos", the value is to be interpreted as
  <tr><td>Pay</td>    <td>UInt32</td>   <td>Seen value: 255</td></tr>
  <tr><td>Restock</td><td>UInt32</td>   <td>Time between restocks. TODO: What is the unit? Seen value: 60</td></tr>
 </table>
+
+### Signals section
+<table>
+ <tr><th colspan="3">Prefabs/BAF_Unknown-Armed.epb</th></tr>
+ <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+ <tr><td>Name</td>    <td>EPBString</td><td>Seen value: "Engine-View"</td></tr>
+ <tr><td>Pos</td><td>UInt32</td><td>EPBBlockPos of the source. Seen value: (21, 13, 23) u1=0x08 u2=0x08</td></tr>
+ <tr><td>State</td><td>UInt32</td><td>Initial state. Seen value: 0x00020000</td></tr>
+</table>
+
+### Logic section
+<table>
+ <tr><th colspan="3">Prefabs/BAF_Unknown-Armed.epb</th></tr>
+ <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+ <tr><td>Pos</td> <td>UInt32</td><td>EPBBlockPos of the target block that follow this signal. Seen value: (36, 0, 38) u1=0x08 u2=0x08</td></tr>
+ <tr><td>Func</td><td>UInt32</td><td>Function or "logic operator". Seen value: 3</td></tr>
+ <tr><td>Beh</td> <td>UInt32</td><td>Behaviour. Seen value: 1</td></tr>
+ <tr><td>Inv</td> <td>bool</td>  <td>Inverted. Seen value: True</td></tr>
+</table>
+
+### LogicOps section
+<table>
+ <tr><th colspan="3">Prefabs/BAF_Unknown-Armed.epb</th></tr>
+ <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+ <tr><td>OpName</td><td>EPBString</td><td>Seen value: "titleCircuit4xOr"</td></tr>
+ <tr><td>OutSig</td><td>EPBString</td><td>Name of the output signal. Seen value: "Sig001"</td></tr>
+ <tr><td>InSig0</td><td>EPBString</td><td>Name of input signal 0. Seen value: "O2-Storage-A"</td></tr>
+ <tr><td>InSig1</td><td>EPBString</td><td>Name of input signal 1. Seen value: "O2-Storage-B"</td></tr>
+ <tr><td>InSig2</td><td>EPBString</td><td>Name of input signal 2. Seen value: "O2-Storage-C"</td></tr>
+ <tr><td>InSig3</td><td>EPBString</td><td>Name of input signal 3. Seen value: "O2-Storage-D"</td></tr>
+ <tr><td>FPar</td><td>float</td>      <td>Seen value: 1.0</td></tr>
+</table>
