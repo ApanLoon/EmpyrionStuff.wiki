@@ -144,26 +144,26 @@ In EPBBlockTags of type UInt32 and name="Pos", the value is to be interpreted as
  <tr><td>Restock</td><td>UInt32</td>   <td>Time between restocks. TODO: What is the unit? Seen value: 60</td></tr>
 </table>
 
-### Signals section
+### SignalSources section
 <table>
  <tr><th colspan="3">Prefabs/BAF_Unknown-Armed.epb</th></tr>
  <tr><th>Name</th><th>Type</th><th>Description</th></tr>
- <tr><td>Name</td>    <td>EPBString</td><td>Seen value: "Engine-View"</td></tr>
+ <tr><td>Name</td>    <td>EPBString</td><td>Name of the signal. Seen value: "Engine-View"</td></tr>
  <tr><td>Pos</td><td>UInt32</td><td>EPBBlockPos of the source. Seen value: (21, 13, 23) u1=0x08 u2=0x08</td></tr>
  <tr><td>State</td><td>UInt32</td><td>Initial state. Seen value: 0x00020000</td></tr>
 </table>
 
-### Logic section
+### SignalTargetMappings section
 <table>
  <tr><th colspan="3">Prefabs/BAF_Unknown-Armed.epb</th></tr>
  <tr><th>Name</th><th>Type</th><th>Description</th></tr>
- <tr><td>Pos</td> <td>UInt32</td><td>EPBBlockPos of the target block that follow this signal. Seen value: (36, 0, 38) u1=0x08 u2=0x08</td></tr>
- <tr><td>Func</td><td>UInt32</td><td>Function or "logic operator". Seen value: 3</td></tr>
+ <tr><td>Pos</td> <td>UInt32</td><td>EPBBlockPos of the target block that follows this signal. Seen value: (36, 0, 38) u1=0x08 u2=0x08</td></tr>
+ <tr><td>Func</td><td>UInt32</td><td>Function. Seen value: 3</td></tr>
  <tr><td>Beh</td> <td>UInt32</td><td>Behaviour. Seen value: 1</td></tr>
  <tr><td>Inv</td> <td>bool</td>  <td>Inverted. Seen value: True</td></tr>
 </table>
 
-### LogicOps section
+### SignalOperators section
 <table>
  <tr><th colspan="3">Prefabs/BAF_Unknown-Armed.epb</th></tr>
  <tr><th>Name</th><th>Type</th><th>Description</th></tr>
