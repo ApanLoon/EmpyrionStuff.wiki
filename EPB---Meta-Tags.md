@@ -84,14 +84,62 @@ where T correspond to the names of the following enum:
 
 ## Uses and special cases
 In EPBBlockTags of type UInt32 and name="Pos", the value is to be interpreted as an EPBBlockPos.
+
+### Blocktags section
 <table>
- <tr><th colspan="4">Pyramid-Instance-Portal.epb</th></tr>
- <tr><th>Section</th><th>Name</th><th>Type</th><th>Description</th></tr>
- <tr><td>blockTags</td><td>PF</td>    <td>EPBString</td><td>Seen value: "Instance"</td></tr>
- <tr><td>blockTags</td><td>Entity</td><td>EPBString</td><td>Seen value: "Pyramid Madness"</td></tr>
- <tr><th colspan="4">Spawner (BAO_AntarisSpacefarm.epb)</th></tr>
- <tr><th>Section</th><th>Name</th><th>Type</th><th>Description</th></tr>
- <tr><td>blockTags</td><td>Cnt</td> <td>UInt32</td>   <td>Number of entities to spawn</td>  </tr>
- <tr><td>blockTags</td><td>Ents</td><td>EPBString</td><td>Name of the entity to spawn</td>  </tr>
- <tr><td>blockTags</td><td>Pos</td> <td>EPBString</td><td>Seems to be a list of six integers separated by comma. Seen value: "15,15,5,1,15,15"</td></tr>
+ <tr><th colspan="3">Unknown (Pyramid-Instance-Portal.epb)</th></tr>
+ <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+ <tr><td>PF</td>    <td>EPBString</td><td>Seen value: "Instance"</td></tr>
+ <tr><td>Entity</td><td>EPBString</td><td>Seen value: "Pyramid Madness"</td></tr>
+
+ <tr><th colspan="3">Unknown (BAF_XenuMainframe.epb)</th></tr>
+ <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+ <tr><td>PF</td>    <td>EPBString</td><td>Seen value: ""</td></tr>
+ <tr><td>Entity</td><td>EPBString</td><td>Seen value: "RST@Radar Station"</td></tr>
+ <tr><td>Origin</td><td>UInt32</td>   <td>Seen value: 255</td></tr>
+
+ <tr><th colspan="3">Spawner (BAO_AntarisSpacefarm.epb)</th></tr>
+ <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+ <tr><td>Cnt</td> <td>UInt32</td>   <td>Number of entities to spawn</td>  </tr>
+ <tr><td>Ents</td><td>EPBString</td><td>Comma-separated list of entities to spawn</td>  </tr>
+ <tr><td>Pos</td> <td>EPBString</td><td>Seems to be a list of six integers separated by comma. Seen value: "15,15,5,1,15,15"</td></tr>
+
+ <tr><th colspan="3">Unknown (Prefabs/BAF_Unknown-Armed.epb)</th></tr>
+ <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+ <tr><td>sizeFr</td> <td>UInt32</td><td>Seen value: 8</td></tr>
+ <tr><td>sizeS1p</td><td>UInt32</td><td>Seen value: 6</td></tr>
+ <tr><td>sizeS1n</td><td>UInt32</td><td>Seen value: 2</td></tr>
+ <tr><td>sizeS2p</td><td>UInt32</td><td>Seen value: 2</td></tr>
+ <tr><td>sizeS2n</td><td>UInt32</td><td>Seen value: 6</td></tr>
+
+ <tr><th colspan="3">Display (Prefabs/BA_CivilExcavationSite.epb)</th></tr>
+ <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+ <tr><td>Text</td><td>EPBString</td>        <td>UTF8 text, may contain multiple lines. Seen value: "CANTINA"</td></tr>
+ <tr><td>ColF</td><td>EPBBlockTagColour</td><td>Foreground colour. Seen value: (90, 135, 187, 255)</td></tr>
+ <tr><td>ColB</td><td>EPBBlockTagColour</td><td>Background colour. Seen value: (0, 0, 0, 0)</td></tr>
+ <tr><td>FS</td>  <td>UInt32</td>           <td>Font size. Seen value: 13</td></tr>
+
+ <tr><th colspan="3">Unknown (BAF_XenuMainframe.epb)</th></tr>
+ <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+ <tr><td>AttM</td><td>UInt32</td><td>Seen value: 247</td></tr>
+ <tr><td>AttT</td><td>UInt32</td><td>Seen value: 255</td></tr>
+ <tr><td>AttA</td><td>UInt32</td><td>Seen value: 255</td></tr>
+
+ <tr><th colspan="3">Spotlight (BAJ_SmugglerBarge_Br1_T1.epb)</th></tr>
+ <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+ <tr><td>Intens</td>   <td>float</td>            <td>Intensity. Seen value: 1.0</td></tr>
+ <tr><td>Range</td>    <td>float</td>            <td>Range. Seen value: 5.0</td></tr>
+ <tr><td>Col</td>      <td>EPBBlockTagColour</td><td>Colour. Seen value: (255, 255, 255, 255)</td></tr>
+ <tr><td>BInt</td>     <td>float</td>            <td>Seen value: 0.0</td></tr>
+ <tr><td>BLen</td>     <td>float</td>            <td>Seen value: 0.5</td></tr>
+ <tr><td>BOffs</td>    <td>float</td>            <td>Seen value: 0.0</td></tr>
+ <tr><td>Spot</td>     <td>bool</td>             <td>Seen value: false</td></tr>
+ <tr><td>SpotAngle</td><td>float</td>            <td>Angle in degrees. Seen value: 90.0</td></tr>
+
+ <tr><th colspan="3">Vendor (BA_CherryCakeClub.epb)</th></tr>
+ <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+ <tr><td>Ent</td>    <td>EPBString</td><td>Name of the trader entity. Seen value: "Trader1"</td></tr>
+ <tr><td>Type</td>   <td>EPBString</td><td>Seen value: "PaxPurgatory"</td></tr>
+ <tr><td>Pay</td>    <td>UInt32</td>   <td>Seen value: 255</td></tr>
+ <tr><td>Restock</td><td>UInt32</td>   <td>Time between restocks. TODO: What is the unit? Seen value: 60</td></tr>
 </table>
