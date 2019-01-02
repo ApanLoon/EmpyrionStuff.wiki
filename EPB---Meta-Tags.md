@@ -54,4 +54,44 @@ All EPBMetaTags consists of a key, a type and a value:
     UnknownMetax12 = 0x12
 
 # EpbBlockTag
+In the zipped part of the file, another format of tags are used in various places:
 
+    EPBBlockTag<T>
+    {
+        EPBBlockTagType type;
+        EPBString name;
+        T         value;
+    }
+
+where T correspond to the names of the following enum:
+
+    enum EPBBlockTagType : UInt8
+    {
+        UInt32            = 0,
+        EPBString         = 1,
+        bool              = 2,
+        float             = 3,
+        EPBBlockTagColour = 5
+    }
+
+    EPBBlockTagColour
+    {
+        UInt8 alpha;
+        UInt8 red;
+        UInt8 green;
+        UInt8 blue;
+    }
+
+## Uses and special cases
+In EPBBlockTags of type UInt32 and name="Pos", the value is to be interpreted as an EPBBlockPos.
+<table>
+ <tr><th colspan="4">Pyramid-Instance-Portal.epb</th></tr>
+ <tr><th>Section</th><th>Name</th><th>Type</th><th>Description</th></tr>
+ <tr><td>blockTags</td><td>PF</td>    <td>EPBString</td><td>Seen value: "Instance"</td></tr>
+ <tr><td>blockTags</td><td>Entity</td><td>EPBString</td><td>Seen value: "Pyramid Madness"</td></tr>
+ <tr><th colspan="4">Spawner (BAO_AntarisSpacefarm.epb)</th></tr>
+ <tr><th>Section</th><th>Name</th><th>Type</th><th>Description</th></tr>
+ <tr><td>blockTags</td><td>Cnt</td> <td>UInt32</td>   <td>Number of entities to spawn</td>  </tr>
+ <tr><td>blockTags</td><td>Ents</td><td>EPBString</td><td>Name of the entity to spawn</td>  </tr>
+ <tr><td>blockTags</td><td>Pos</td> <td>EPBString</td><td>Seems to be a list of six integers separated by comma. Seen value: "15,15,5,1,15,15"</td></tr>
+</table>
