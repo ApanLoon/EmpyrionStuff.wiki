@@ -101,7 +101,7 @@ In EPBBlockTags of type UInt32 and name="Pos", the value is to be interpreted as
  <tr><th colspan="3">Spawner (BAO_AntarisSpacefarm.epb)</th></tr>
  <tr><th>Name</th><th>Type</th><th>Description</th></tr>
  <tr><td>Cnt</td> <td>UInt32</td>   <td>Number of entities to spawn</td>  </tr>
- <tr><td>Ents</td><td>EPBString</td><td>Comma-separated list of entities to spawn</td>  </tr>
+ <tr><td>Ents</td><td>EPBString</td><td>Comma-separated list of entities to spawn. Maps to Entity.Name in "Configuration/Config_Example.ecf".</td>  </tr>
  <tr><td>Pos</td> <td>EPBString</td><td>Seems to be a list of six integers separated by comma. Seen value: "15,15,5,1,15,15"</td></tr>
 
  <tr><th colspan="3">Unknown (Prefabs/BAF_Unknown-Armed.epb)</th></tr>
