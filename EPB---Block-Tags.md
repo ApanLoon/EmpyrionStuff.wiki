@@ -86,6 +86,11 @@ In EPBBlockTags of type UInt32 and name="Pos", the value is to be interpreted as
  <tr><td>Type</td>   <td>EPBString</td><td>Maps to a "Trader" specification using "Name" in "Content/Configuration/TraderNPCConfig.ecf". Seen value: "PaxPurgatory"</td></tr>
  <tr><td>Pay</td>    <td>UInt32</td>   <td>Seen value: 255</td></tr>
  <tr><td>Restock</td><td>UInt32</td>   <td>Time between restocks. TODO: What is the unit? Seen value: 60</td></tr>
+
+ <tr><th colspan="3">Constructor (PrefabsStock/CV_Prefab_Tier2c)</th></tr>
+ <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+ <tr><td>HaveIN</td>    <td>EPBBool</td><td>Specifies that this device needs to be connected to logistics system</td></tr>
+ <tr><td>HaveOUT</td>   <td>EPBBool</td><td>Specifies that this device needs to be connected to logistics system</td></tr>
 </table>
 
 ## SignalSources section
