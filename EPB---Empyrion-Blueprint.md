@@ -30,19 +30,32 @@ The structure is somewhat close to this:
         UInt32       nTriangles;
         #endif
 
-        #if version > 12
         UInt16                     nBlockCounts;
         EPBBlockCount[nBlockCount] blockCounts;
-        #endif
 
         #if version > 8
         UInt8        unknown05;
-
         UInt16       nDeviceGroups;
         EPBDeviceGroup[nDeviceGroups] deviceGroups;
         #endif
 
+        #if version >= 23
+        UInt32 dataLength;
+        UInt16 dataFlags; //Zipped = 0x0100
+        UInt8[dataLength]   data; // If dataFlags.Zipped is set, the data is zipped
+        #else
         UInt8[rest]   zippedData; // PKZipped block, In versions < 22, replace the two zero bytes before 0x03, 0x04, ... with 'PK' (0x50, 0x4b) before unzipping
+        #endif
+
+        #if version >= 23
+        UInt32 matricesLength; // Number of bytes for data matrices following the next unknown.
+        UInt16 matrixUnknown01;
+        EPBTypedMatrix[] matrices;
+        #endif
+
+        #if buildVersion < 2197
+        UInt8[rest] unknown; // Probably erroneous stuff caused by a bug. Some data is repeated from the data block above.
+        #endif
     }
     EPBString
     {
@@ -94,6 +107,11 @@ The structure is somewhat close to this:
                u2     : 4, // -------- -------- ----uuuu --------
                z      : 8; // -------- -------- -------- zzzzzzzz
     }
+    EPBTypedMatrix
+    {
+        UInt16 id; // Identifier of the matrix. Seen values: 0=Filler, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21
+        EPBMatrix<bool> matrix; // So far I have only seen matrices without additional data here
+    }
 
 To see the details of the model, the zippedData block must be unzipped. In version < 22, the first two zero bytes must be replaced with 'PK' (0x50, 0x4b) before running the PK unzip algorithm. The resulting structure is close to something like this:
 
@@ -112,32 +130,27 @@ To see the details of the model, the zippedData block must be unzipped. In versi
         UInt8 nUnknown02; // If 0, replace with width * height * depth
         UInt8[nUnknown02] unknown02;
 
-        #if version > 4 && version < 10
-        EPBRawMatrix<UInt8> colours; //TODO: Check the format of this
-        #elseif version > 9
+        #if version >= 8
         EPBMatrix<EPBColour> colours;
+        #elseif version > 4
+        EPBRawMatrix<UInt8> colours; //TODO: Check the format of this
         #endif
 
-        #if version > 4 && version < 10
-        EPBRawMatrix<UInt8> textures; //TODO: Check the format of this
-        #elseif version > 9
+        #if version >= 8
         EPBMatrix<EPBTexture> textures;
+        #elseif version > 4
+        EPBRawMatrix<UInt8> textures; //TODO: Check the format of this
         #endif
 
         #if version >= 20
         EPBMatrix<EPBTextureFlip> textureFlips;
         #endif
 
-        #if version > 9 && version < 13
-        EPBRawMatrix<UInt8> symbols; //TODO: Check the format of this
-        #elseif version > 12
+        #if version >= 8
         EPBMatrix<EPBSymbol> symbols;
+        #endif
 
-        #if version > 9 && version < 14
-        EPBRawMatrix<UInt8> symbolRotations; //TODO: Check the format of this
-        #elseif version > 13 && version < 20
-        EPBMatrix<EPBSymbolRotationOld> symbolRotations;
-        #elseif version > 19
+        #if version >= 8
         EPBMatrix<EPBSymbolRotation> symbolRotations;
         #endif
 
@@ -151,12 +164,9 @@ To see the details of the model, the zippedData block must be unzipped. In versi
         UInt8[nUnknown07 * 6] unknown07;
         #endif
 
-        #if version > 14
+        #if version > 13
         UInt16 nSignalSources;
         EPBSignalSource[nSignalSources] signalSources;
-        #elseif version > 13
-        UInt16 nSignalSources;
-        EPBSignalSourceOld[nSignalSources] signalSources;
         #endif
 
         #if version > 13
@@ -164,12 +174,25 @@ To see the details of the model, the zippedData block must be unzipped. In versi
         EPBSignalTargetMapping[nSignalTargets] signalTargetMappings;
         #endif
 
-        #if version > 19
+        #if version > 16
         UInt16 nSignalOperators;
         EPBSignalOperator[nSignalOperators] signalOperators;
         #endif
 
-        UInt8[rest] unknown;
+        #if version > 14
+        UInt16 nCustomNames; // Number of names assigned to the "Custom" switches in the main control panel
+        EPBString[nCustomNames] customNames;
+        #endif
+
+        #if version > 18
+        UInt16 nUnknown08;
+        EPBUnknown08[nUnknown08] unknown08;
+        #endif
+
+        #if version > 20
+        UInt8 nCustomPalettes;
+        EPBPalette[nCustomPalettes] customPalettes;
+        #endif
     }
 
     EPBRawMatrix<T>
@@ -189,6 +212,11 @@ To see the details of the model, the zippedData block must be unzipped. In versi
         UInt32            matrixSize;
         UInt8[matrixSize] matrix;
         EPBBlock[x]       blocks;
+    }
+    EPBMatrix<bool>
+    {
+        UInt32            matrixSize;
+        UInt8[matrixSize] matrix;
     }
     EPBBlock
     {
@@ -252,7 +280,11 @@ To see the details of the model, the zippedData block must be unzipped. In versi
     }
     EPBSymbolRotation
     {
+        #if version >= 20
         UInt32 data; // Two bit symbol rotation codes for six sides, padded with zero
+        #elseif version >= 8
+        UInt32 data; // Five bit symbol rotation codes for six sides, padded with zero
+        #endif
     }
     EPBBlockPosTag
     {
@@ -263,14 +295,14 @@ To see the details of the model, the zippedData block must be unzipped. In versi
     }
     EPBSignalSource
     {
+        #if version > 14
         UInt8              signalSourceUnknown01;
         UInt16             nTags;
         EPBBlockTag[nTags] tags;
-    }
-    EPBSignalSourceOld
-    {
+        #elseif version > 13
         EPBBlockPos pos;
         EPBString   name;
+        #endif
     }
     EPBSignalTargetMapping
     {
@@ -289,4 +321,19 @@ To see the details of the model, the zippedData block must be unzipped. In versi
         UInt8              signalOperatorUnknown01;
         UInt16             nTags;
         EPBBlockTag[nTags] tags;
+    }
+    EPBUnknown08
+    {
+        UInt8[8] unknown;
+    }
+    EPBPalette
+    {
+        UInt32 nColours;
+        EPBColourRGB[nColours] colours;
+    }
+    EPBColourRGB
+    {
+        UInt8 red;
+        UInt8 green;
+        UInt8 blue;
     }
