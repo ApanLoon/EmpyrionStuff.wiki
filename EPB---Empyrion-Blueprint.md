@@ -6,6 +6,7 @@ The structure is somewhat close to this:
 
     EPB
     {
+        UInt32 Identifier; // = 0x78945245
         UInt32       version;
         UInt8        bluePrintType; //0 = Voxel, 2 = Base, 4 = SmallVessel, 8 = CapitalVessel, 16 = HoverVessel
         UInt32       width;
