@@ -211,6 +211,9 @@ Looks kind of like a DateTime with a peculiar date. Seen values are:
 # Unknown02
 Always 2.
 
+# Unknown06:
+Always 1.
+
 # Extra data at end of file
 
 * Prefabs/BAF_Unknown-Floating.epb
