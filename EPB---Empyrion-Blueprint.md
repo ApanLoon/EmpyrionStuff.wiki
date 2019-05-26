@@ -35,7 +35,7 @@ The structure is somewhat close to this:
         EPBBlockCount[nBlockCount] blockCounts;
 
         #if version > 8
-        UInt8        unknown05;
+        UInt8        deviceGroupVersion;
         UInt16       nDeviceGroups;
         EPBDeviceGroup[nDeviceGroups] deviceGroups;
         #endif
@@ -75,13 +75,13 @@ The structure is somewhat close to this:
     EPBDeviceGroup
     {
         EPBString name;
-        #if version >= 20 && metaTags[BuildVersion] > 1772
+        #if deviceGroupVersion >= 5
         UInt8     deviceGroupUnknown03;
         #endif
 
         UInt8     deviceGroupUnknown01;
 
-        #if version >= 15 && metaTags[BuildVersion] > 1006
+        #if deviceGroupVersion >= 4
         UInt8     shortcut; // Index of the custom switch in the main control panel or 0xff for "none"
         #endif
 
