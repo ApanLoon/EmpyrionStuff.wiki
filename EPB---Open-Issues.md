@@ -211,18 +211,6 @@ Looks kind of like a DateTime with a peculiar date. Seen values are:
 # Unknown02
 Always 2.
 
-# Unknown05
-Seen values in Prefabs are:
-* 1: 2 files
-* 3: 59 files
-* 4: 103 files
-* 5: 355 files
-
-Seen values in PrefabsStock are:
-* 4: 6 files
-* 5: 54 files
-
-
 # Extra data at end of file
 
 * Prefabs/BAF_Unknown-Floating.epb
