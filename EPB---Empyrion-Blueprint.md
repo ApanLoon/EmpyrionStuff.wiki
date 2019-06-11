@@ -19,16 +19,16 @@ The structure is somewhat close to this:
 
         UInt16       unknown02;
 
-        UInt32       nLights;
-        UInt32       unknownCount01;
-        UInt32       nDevices;
+        UInt32       lightCount;
+        UInt32       doorCount;
+        UInt32       deviceCount;
         UInt32       unknownCount02;
-        UInt32       nBlocks;
+        UInt32       solidsCount;
         #if version >= 13
         UInt32       unknownCount03;
         #endif
         #if version >= 18
-        UInt32       nTriangles;
+        UInt32       triangleCount;
         #endif
 
         UInt16                     nBlockCounts;
