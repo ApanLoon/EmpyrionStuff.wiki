@@ -23,7 +23,8 @@ All EPBMetaTags consists of a key, a type and a value:
     }
     EPBMetaValue<Unknown0x03>
     {
-        byte[5] unknown;
+        float value;
+        byte unknown;
     }
     EPBMetaValue<Unknown0x04>
     {
@@ -35,12 +36,13 @@ All EPBMetaTags consists of a key, a type and a value:
     }
 
 ## Known tags
-    UnknownMetax01 = 0x01
+    TerrainRemoval = 0x01 // Values 0 or 1
+    FlattensGround = 0x02 // Values 0 or 1
     UnknownMetax03 = 0x03
     UnknownMetax04 = 0x04
     UnknownMetax05 = 0x05
     UnknownMetax06 = 0x06
-    BlueprintName  = 0x07
+    GroupName      = 0x07
     BuildVersion   = 0x08
     CreationTime   = 0x09
     CreatorName    = 0x0a
@@ -49,6 +51,7 @@ All EPBMetaTags consists of a key, a type and a value:
     OwnerId        = 0x0d
     UnknownMetax0E = 0x0e
     UnknownMetax0F = 0x0f
-    DisplayName    = 0x10 // Shown in hover text
-    UnknownMetax11 = 0x11
+    SpawnName      = 0x10 // Shown in hover text
+    GroundOffset   = 0x11
     UnknownMetax12 = 0x12
+    KeepTopSoil    = 0x13 // Values 0 or 1
