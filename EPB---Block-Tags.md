@@ -91,6 +91,10 @@ In EPBBlockTags of type UInt32 and name="Pos", the value is to be interpreted as
  <tr><th>Name</th><th>Type</th><th>Description</th></tr>
  <tr><td>HaveIN</td>    <td>EPBBool</td><td>Specifies that this device needs to be connected to logistics system</td></tr>
  <tr><td>HaveOUT</td>   <td>EPBBool</td><td>Specifies that this device needs to be connected to logistics system</td></tr>
+
+ <tr><th colspan="3">ContainerSpecialEvent</th></tr>
+ <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+ <tr><td>Items</td>    <td>EPBString</td><td>Comma separated list of items stored in the box. Each item is represented by "itemId:u0:u1:count:u2" where itemId matches Item Id in Config.ecf, count is the number of items in the stack and u0, u1 and u2 are currently unknown. For a multitool t2 u0 has been seen to be 230, could this be the fuel/ammo amount? One of the other unknowns is probably damage state.</td></tr>
 </table>
 
 ## SignalSources section
