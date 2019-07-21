@@ -161,8 +161,8 @@ To see the details of the model, the zippedData block must be unzipped. In versi
         #endif
 
         #if version > 10
-        UInt16 nUnknown07;
-        UInt8[nUnknown07 * 6] unknown07;
+        UInt16 nLockCodes;
+        EPBLockCode[nLockCodes] lockCodes;
         #endif
 
         #if version > 13
@@ -293,6 +293,11 @@ To see the details of the model, the zippedData block must be unzipped. In versi
         UInt8              unknown06;
         UInt16             nTags;
         EPBBlockTag[nTags] tags;
+    }
+    EPBLockCode
+    {
+        EPBBlockPos pos;
+        UInt16 code;
     }
     EPBSignalSource
     {
