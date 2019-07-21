@@ -296,8 +296,8 @@ To see the details of the model, the zippedData block must be unzipped. In versi
     }
     EPBLockCode
     {
-        EPBBlockPos pos;
-        UInt16 code;
+        EPBBlockPos        pos;
+        UInt16             code;
     }
     EPBSignalSource
     {
